@@ -19,7 +19,6 @@ services:
       FTLCONF_dns_listeningMode: "ALL"
     volumes:
       - "./data/pihole:/etc/pihole"
-      - "./config/pihole/adlists.list:/etc/pihole/adlists.list"
     restart: unless-stopped
 
   unbound:
