@@ -33,3 +33,5 @@ If the page doesn't load, double-check the logs for both containers:
 docker logs unbound
 docker logs pihole
 ```
+
+Lastly change your router to use pihole as the DNS server, this can be done by going to http://<your router's IP address> and setting the ip of the DNS resolver to the machine running unbound + pihole.
