@@ -1,0 +1,36 @@
+services:
+  pihole:
+    container_name: pihole
+    image: pihole/pihole:latest
+    ports:
+      - "53:53/tcp"
+      - "53:53/udp"
+      - "80:80/tcp"
+      - "443:443/tcp"
+
+    networks:
+      - dns
+
+    environment:
+      TZ: "Europe/Stockholm"
+      FTLCONF_webserver_api_password: "" # CHANGE THIS or leave empty for no password
+      # Use unbound dns on port 5335
+      FTLCONF_dns_upstreams: "unbound#5335"
+      FTLCONF_dns_listeningMode: "ALL"
+    volumes:
+      - "./data/pihole:/etc/pihole"
+      - "./config/pihole/adlists.list:/etc/pihole/adlists.list"
+    restart: unless-stopped
+
+  unbound:
+    container_name: unbound
+    image: vincejv/unbound:latest
+    volumes:
+      - "./data/unbound:/opt/unbound/etc/unbound"
+      - "./config/unbound/unbound.conf.d:/opt/unbound/etc/unbound/unbound.conf.d"
+    networks:
+      - dns
+    restart: unless-stopped
+networks:
+  dns:
+    driver: bridge
